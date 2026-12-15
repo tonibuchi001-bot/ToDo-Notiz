@@ -1,0 +1,2 @@
+- [App scope](app-scope.md): TaskNote — German to-do/notes/appointments app reproducing three design mockups; no extras.
+- [Web deployment](web-deployment.md): also shipped as a web app on Vercel; storage must stay browser-safe (no MMKV, no expo-file-system).

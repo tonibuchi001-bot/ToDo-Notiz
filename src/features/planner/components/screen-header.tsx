@@ -17,8 +17,6 @@ type ScreenHeaderProps = {
   artAspect?: number;
   addLabel: string;
   onAdd: () => void;
-  /** Opens the backup sheet. Only the Heute screen carries this second corner button. */
-  onBackup?: () => void;
 };
 
 /**
@@ -34,7 +32,6 @@ export function ScreenHeader({
   artAspect = 1.41,
   addLabel,
   onAdd,
-  onBackup,
 }: ScreenHeaderProps) {
   const colors = usePlannerColors();
 
@@ -49,24 +46,13 @@ export function ScreenHeader({
             {subtitle}
           </Text>
         </View>
-        <View className="flex-row items-center gap-2">
-          {onBackup ? (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Sicherung"
-              onPress={onBackup}
-              className="size-11 items-center justify-center rounded-full bg-honey-soft">
-              <Icon sf="archivebox" ion="archive" size={20} color={colors.honeyDeep} />
-            </Pressable>
-          ) : null}
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={addLabel}
-            onPress={onAdd}
-            className="size-11 items-center justify-center rounded-full bg-accent">
-            <Icon sf="plus" ion="add" size={20} color={colors.accentForeground} />
-          </Pressable>
-        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={addLabel}
+          onPress={onAdd}
+          className="size-11 items-center justify-center rounded-full bg-accent">
+          <Icon sf="plus" ion="add" size={20} color={colors.accentForeground} />
+        </Pressable>
       </View>
 
       <View className="flex-row items-end">

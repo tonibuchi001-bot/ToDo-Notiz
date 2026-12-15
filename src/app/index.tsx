@@ -7,14 +7,12 @@ import { Disclosure } from '@/components/disclosure';
 import { Icon } from '@/components/icon';
 import { Pressable } from '@/components/pressable';
 import { AppointmentSheet } from '@/features/planner/components/appointment-sheet';
-import { BackupSheet } from '@/features/planner/components/backup-sheet';
 import { CardHeader } from '@/features/planner/components/card-header';
 import { DateBlock } from '@/features/planner/components/date-block';
 import { NoteSheet } from '@/features/planner/components/note-sheet';
 import { ScreenHeader } from '@/features/planner/components/screen-header';
 import { TaskRow } from '@/features/planner/components/task-row';
 import { TaskSheet } from '@/features/planner/components/task-sheet';
-import { useBackupSheet } from '@/features/planner/hooks/use-backup-sheet';
 import { usePlannerColors } from '@/features/planner/hooks/use-planner-colors';
 import { useTodayScreen } from '@/features/planner/hooks/use-today-screen';
 import type { TaskOrder } from '@/features/planner/types';
@@ -31,7 +29,6 @@ const ORDER_LABEL: Record<TaskOrder, string> = {
 /** Heute — the day at a glance: what to do, what is next, what was written down. */
 export default function TodayScreen() {
   const screen = useTodayScreen();
-  const backup = useBackupSheet();
   const colors = usePlannerColors();
   const next = screen.nextAppointments[0];
 
@@ -39,7 +36,7 @@ export default function TodayScreen() {
     <View className="flex-1 bg-background">
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-22 gap-4"
+        contentContainerClassName="px-5 pt-safe-offset-2 web:pt-20 pb-safe-offset-22 gap-4"
         showsVerticalScrollIndicator={false}>
         <ScreenHeader
           title="Heute"
@@ -54,7 +51,6 @@ export default function TodayScreen() {
           art={DOG}
           addLabel="Neue Aufgabe"
           onAdd={() => screen.openTaskSheet(null)}
-          onBackup={backup.openSheet}
         />
 
         <Card>
@@ -161,7 +157,6 @@ export default function TodayScreen() {
         onClose={screen.closeApptSheet}
       />
       <NoteSheet editing={screen.noteSheet.editing} open={screen.noteSheet.open} onClose={screen.closeNoteSheet} />
-      <BackupSheet state={backup} />
     </View>
   );
 }

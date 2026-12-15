@@ -24,7 +24,7 @@ export default function NotesScreen() {
     <View className="flex-1 bg-background">
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-5 pt-safe-offset-2 pb-safe-offset-22 gap-5"
+        contentContainerClassName="px-5 pt-safe-offset-2 web:pt-20 pb-safe-offset-22 gap-5"
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <ScreenHeader

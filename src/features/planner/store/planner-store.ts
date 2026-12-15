@@ -18,10 +18,6 @@ type PlannerState = {
   notes: Note[];
   appointments: Appointment[];
 
-  /** Replaces all three lists at once — used only by "restore from a backup", so a restore
-   *  lands as ONE write instead of three (a killed app can never leave a half-restored mix). */
-  replaceAll: (input: { tasks: Task[]; notes: Note[]; appointments: Appointment[] }) => void;
-
   addTask: (input: { title: string; place: string; day: string }) => void;
   updateTask: (id: string, input: { title: string; place: string; day: string }) => void;
   toggleTask: (id: string) => void;
@@ -133,13 +129,6 @@ export const usePlannerStore = create<PlannerState>()(
   persist(
     (set) => ({
       ...seed(),
-
-      replaceAll: (input) =>
-        set({
-          tasks: input.tasks,
-          notes: input.notes,
-          appointments: input.appointments,
-        }),
 
       addTask: (input) =>
         set((state) => ({

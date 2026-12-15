@@ -11,6 +11,7 @@ import { Newly } from '@newly/sdk-react-native';
 import AppTabs from '@/components/app-tabs';
 import { hideExpoDeveloperUi } from '@/lib/dev-menu';
 import { useAppFonts } from '@/hooks/use-app-fonts';
+import { useStoresReady } from '@/hooks/use-stores-ready';
 import generatedAnalytics from '@/lib/newly-analytics.json';
 
 type NewlyAnalyticsExtra = {
@@ -73,8 +74,9 @@ Uniwind.setTheme('light');
 // add/edit sheets can use KeyboardAwareScrollView for proper form handling.
 export default function RootLayout() {
   const fontsReady = useAppFonts();
+  const storesReady = useStoresReady();
 
-  if (!fontsReady) return null;
+  if (!fontsReady || !storesReady) return null;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
